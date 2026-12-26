@@ -158,7 +158,14 @@ h3 { font-weight: 400; }
 .row .name a { max-width:100%; }
 .row .name a:is(:hover,:focus-visible), .email:is(:hover,:focus-visible) { color:var(--gold); }
 
-.row .deg { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.row > .deg {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .55em;
+  margin-top: var(--space-xs);
+}
 .event__long { display: block; font-weight: 400; color: var(--color-muted); }
 .row > .desc { grid-column: 2 / -1; } /* runs over the year column, starting where every middle column starts */
 .row .name a, .hobby a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
@@ -169,11 +176,10 @@ h3 { font-weight: 400; }
 /* Course codes and club abbreviations share the same tooltip. */
 .clubs { display:flex; flex-wrap:wrap; column-gap:1.5rem; margin:0; padding:0; list-style:none; }
 .clubs li { display:flex; align-items:center; min-height:44px; color:var(--color-ink-2); }
-.course-label { display:block; }
+.course-list { min-width: 0; word-spacing: .12em; text-wrap: wrap; }
 .abbr { position:relative; }
-.js .deg .abbr { display:inline-block; white-space:nowrap; }
+.js .deg .abbr { display:inline-block; white-space:nowrap; word-spacing:normal; }
 .deg button { min-height: 2em; }
-.deg { text-wrap:wrap; }
 @media (pointer:coarse) { .deg button { min-height: 2.5em; } }
 .abbr button {
   align-self:stretch;
