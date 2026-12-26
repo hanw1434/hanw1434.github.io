@@ -77,7 +77,7 @@ h3 { font-weight: 400; }
   position: fixed;
   z-index: var(--z-sticky-nav);
   inset: 0 0 auto;
-  padding: clamp(.5rem, 1.05vw, 1.8rem) 0 1.65rem;
+  padding: clamp(.25rem, .7vw, .85rem) 0 1rem;
   background: linear-gradient(to bottom, var(--nav-shade) 0%, var(--nav-wash) 55%, transparent);
   pointer-events: none;
 }
@@ -88,7 +88,7 @@ h3 { font-weight: 400; }
   margin:0 auto;
   padding:0;
   list-style:none;
-  gap:clamp(1.35rem, 2.8vw, 3.25rem);
+  gap:clamp(1.2rem, 2.25vw, 2.5rem);
 }
 .pill a, .actions a {
   display:inline-flex;
@@ -100,9 +100,9 @@ h3 { font-weight: 400; }
   transition:color var(--dur-short) var(--ease-out);
 }
 .pill a {
-  font-size:clamp(1rem,1.45vw,1.6rem);
-  font-weight:400;
-  letter-spacing:.045em;
+  font: italic 400 clamp(.9375rem, 1.18vw, 1.125rem)/1.25 var(--serif);
+  min-width:44px;
+  justify-content:center;
 }
 .pill a:is(:hover,:focus-visible), .actions a:is(:hover,:focus-visible) {
   color:var(--color-accent);
@@ -242,8 +242,8 @@ h3 { font-weight: 400; }
 }
 @media (max-width: 40rem) {
   .doc > h2 { font-size:1.6rem; }
-  .pill ul { gap:clamp(.8rem,4vw,1.5rem); }
-  .pill a { font-size:clamp(.86rem,3.55vw,1.05rem); letter-spacing:.02em; }
+  .pill ul { gap:clamp(.7rem,3.5vw,1.25rem); }
+  .pill a { font-size:clamp(.8125rem,3.4vw,.9375rem); }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row > :first-child { grid-column: 1 / -1; }
   .row > .when { text-align: right; }
