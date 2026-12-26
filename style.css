@@ -166,11 +166,16 @@ h3 { font-weight: 400; }
 .row > .hobby { grid-column: 1 / -1; color: var(--color-ink); }
 
 
-/* Club names remain tappable and keyboard accessible, without filled tiles. */
+/* Course codes and club abbreviations share the same tooltip. */
 .clubs { display:flex; flex-wrap:wrap; column-gap:1.5rem; margin:0; padding:0; list-style:none; }
 .clubs li { display:flex; align-items:center; min-height:44px; color:var(--color-ink-2); }
-.clubs .abbr { position:relative; }
-.club {
+.course-label { display:block; }
+.abbr { position:relative; }
+.js .deg .abbr { display:inline-block; white-space:nowrap; }
+.deg button { min-height: 2em; }
+.deg { text-wrap:wrap; }
+@media (pointer:coarse) { .deg button { min-height: 2.5em; } }
+.abbr button {
   align-self:stretch;
   padding:0;
   border:0;
@@ -180,13 +185,32 @@ h3 { font-weight: 400; }
   text-underline-offset:.28em;
   cursor:help;
 }
-.club:hover, .abbr.is-open .club { color:var(--color-accent); }
-.club__full { padding-inline:.6em; font-size:var(--text-sm); color:var(--color-muted); white-space:normal; }
-
-
-.js .club__full { border-radius:.5rem; position: absolute; left: 0; bottom: 100%; z-index: var(--z-tooltip); width: max-content; max-width: 44ch; padding: var(--space-xs) var(--space-sm); background: var(--color-paper-3); box-shadow: var(--shadow-card); color: var(--color-ink); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.js .abbr:hover .club__full, .js .club:focus-visible + .club__full, .js .abbr.is-open .club__full { opacity: 1; transform: none; pointer-events: auto; }
-.js .abbr.is-hushed .club__full { opacity: 0; pointer-events: none; }
+.abbr button:hover, .abbr.is-open button { color:var(--color-accent); }
+[role="tooltip"] {
+  padding-inline:.6em;
+  font-size:var(--text-sm);
+  color:var(--color-muted);
+  white-space:normal;
+}
+.js [role="tooltip"] {
+  position:absolute;
+  left:0;
+  bottom:100%;
+  z-index:var(--z-tooltip);
+  width:max-content;
+  max-width:min(44ch, 100vw - 32px);
+  padding:var(--space-xs) var(--space-sm);
+  border-radius:.5rem;
+  background:var(--color-paper-3);
+  box-shadow:var(--shadow-card);
+  color:var(--color-ink);
+  line-height:1.45;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity var(--dur-short) var(--ease-out);
+}
+.js .abbr.is-open [role="tooltip"] { visibility:visible; opacity:1; }
+.js .abbr.below [role="tooltip"] { top:100%; bottom:auto; }
 
 /* contact: the close */
 .email { font-family:var(--serif); display: inline-flex; justify-self: start; align-items: center; min-height: 44px; max-width: 100%; font-size: clamp(1.125rem, 2vw + 0.5rem, var(--text-3xl)); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }

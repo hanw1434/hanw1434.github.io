@@ -60,7 +60,13 @@
           <div class="row">
             <div>
               <h3>Harvard University</h3>
-              <p class="deg">Relevant Coursework: Math 55a, CS 1210, Stat 110</p>
+              <p class="deg"><span class="course-label">Relevant Coursework:</span>
+                <span class="abbr"><button type="button" aria-describedby="course-math-55a">Math 55a</button><span role="tooltip" id="course-math-55a">Studies in Algebra and Group Theory</span>,</span>
+                <span class="abbr"><button type="button" aria-describedby="course-math-55b">Math 55b</button><span role="tooltip" id="course-math-55b">Studies in Real and Complex Analysis</span>,</span>
+                <span class="abbr"><button type="button" aria-describedby="course-cs-2850">CS 2850</button><span role="tooltip" id="course-cs-2850">Deep Learning (G)</span>,</span>
+                <span class="abbr"><button type="button" aria-describedby="course-cs-1210">CS 1210</button><span role="tooltip" id="course-cs-1210">Introduction to Theoretical Computer Science</span>,</span>
+                <span class="abbr"><button type="button" aria-describedby="course-stat-110">Stat 110</button><span role="tooltip" id="course-stat-110">Introduction to Probability</span></span>
+              </p>
             </div>
             <p>Cambridge, MA</p>
             <p class="when">Aug 2026-</p>
@@ -69,9 +75,9 @@
         <div class="group">
           <h3>Extracurriculars</h3>
           <ul class="clubs">
-            <li class="abbr"><button class="club" type="button" aria-describedby="club-aisst">AISST</button><span class="club__full" role="tooltip" id="club-aisst">AI Safety Student Team</span></li>
-            <li class="abbr"><button class="club" type="button" aria-describedby="club-husac">HUSAC</button><span class="club__full" role="tooltip" id="club-husac">Harvard Undergraduate Sports Analytics Collective</span></li>
-            <li class="abbr"><button class="club" type="button" aria-describedby="club-hdag">HDAG</button><span class="club__full" role="tooltip" id="club-hdag">Harvard Undergraduate Data Analytics Group</span></li>
+            <li class="abbr"><button type="button" aria-describedby="club-aisst">AISST</button><span role="tooltip" id="club-aisst">AI Safety Student Team</span></li>
+            <li class="abbr"><button type="button" aria-describedby="club-husac">HUSAC</button><span role="tooltip" id="club-husac">Harvard Undergraduate Sports Analytics Collective</span></li>
+            <li class="abbr"><button type="button" aria-describedby="club-hdag">HDAG</button><span role="tooltip" id="club-hdag">Harvard Undergraduate Data Analytics Group</span></li>
             <li>Harvard Poker Club</li>
             <li>Chess Club</li>
           </ul>
@@ -206,27 +212,46 @@
 </footer>
 
 <script>
-// clubs: an abbreviation shows its full name on hover, focus or tap; Escape hides it
+// Use one tooltip at a time and keep longer titles within the viewport.
 (() => {
-  const clubs = [...document.querySelectorAll('.abbr')];
-  const fit = (li) => {
-    const tip = li.querySelector('.club__full');
-    const vw = document.documentElement.clientWidth;
-    tip.style.left = '0px';
-    tip.style.maxWidth = `min(44ch, ${vw - 32}px)`;
-    const over = tip.getBoundingClientRect().right - (vw - 16);
-    if (over > 0) tip.style.left = `${-over}px`;
-  };
-  for (const li of clubs) {
-    const b = li.querySelector('.club');
-    li.addEventListener('pointerenter', () => { li.classList.remove('is-hushed'); fit(li); });
-    li.addEventListener('pointerleave', () => li.classList.remove('is-hushed'));
-    b.addEventListener('focus', () => fit(li));
-    b.addEventListener('blur', () => li.classList.remove('is-hushed'));
-    b.addEventListener('click', () => { fit(li); li.classList.remove('is-hushed'); clubs.forEach((o) => o !== li && o.classList.remove('is-open')); li.classList.toggle('is-open'); });
+  const nav = document.querySelector('.pill ul');
+  let active;
+  function close(item = active) {
+    if (item && active === item) {
+      item.classList.remove('is-open');
+      active = null;
+    }
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clubs.forEach((li) => { li.classList.remove('is-open'); li.classList.add('is-hushed'); }); });
-  document.addEventListener('click', (e) => clubs.forEach((li) => { if (!li.contains(e.target)) li.classList.remove('is-open'); }));
+  function fit(item) {
+    const tip = item.querySelector('[role="tooltip"]');
+    const box = item.getBoundingClientRect();
+    const limit = document.documentElement.clientWidth - 16 - tip.offsetWidth;
+    tip.style.left = (Math.max(16, Math.min(box.left, limit)) - box.left) + 'px';
+    item.classList.toggle('below', box.top - tip.offsetHeight < nav.getBoundingClientRect().bottom + 8);
+  }
+  function show(item) {
+    if (active !== item) close();
+    active = item;
+    fit(item);
+    item.classList.add('is-open');
+  }
+  for (const item of document.querySelectorAll('.abbr')) {
+    const button = item.querySelector('button');
+    item.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') show(item);
+    });
+    item.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'touch') close(item);
+    });
+    button.addEventListener('focus', () => show(item));
+    button.addEventListener('blur', () => close(item));
+    button.addEventListener('click', () => show(item));
+  }
+  document.addEventListener('click', e => {
+    if (active && !active.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', () => { if (active) fit(active); });
 })();
 </script>
 </body>
