@@ -100,7 +100,7 @@ h3 { font-weight: 400; }
   transition:color var(--dur-short) var(--ease-out);
 }
 .pill a {
-  font: italic 400 clamp(.9375rem, 1.18vw, 1.125rem)/1.25 var(--serif);
+  font: italic 400 clamp(1rem, 1.26vw, 1.1875rem)/1.25 var(--serif);
   min-width:44px;
   justify-content:center;
 }
@@ -243,7 +243,7 @@ h3 { font-weight: 400; }
 @media (max-width: 40rem) {
   .doc > h2 { font-size:1.6rem; }
   .pill ul { gap:clamp(.7rem,3.5vw,1.25rem); }
-  .pill a { font-size:clamp(.8125rem,3.4vw,.9375rem); }
+  .pill a { font-size:clamp(.875rem,3.65vw,1rem); }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row > :first-child { grid-column: 1 / -1; }
   .row > .when { text-align: right; }
@@ -258,7 +258,7 @@ h3 { font-weight: 400; }
   .actions { bottom:2%; }
 }
 @media (max-width:22rem) {
-  .pill a { font-size:.8rem; letter-spacing:0; }
+  .pill a { font-size:.8625rem; letter-spacing:0; }
   .actions a { font-size:.88rem; }
   .row .name { font-size:1.34rem; }
 }
